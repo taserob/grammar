@@ -1,21 +1,19 @@
-# Sweat TextMate Grammar
+# Tase Language Grammars
 
-Official TextMate syntax highlighting grammar (`source.sweat`) for the **[Sweat](https://sweat.sh)** programming language (`.swt`).
+Official MIT-licensed TextMate syntax highlighting grammars maintained by **Tase Technologies** (compatible with GitHub Linguist, VS Code, Shiki, Sublime Text, and TextMate).
 
-- **Language repository:** https://github.com/taserob/sweat
-- **Website & documentation:** https://sweat.sh/docs/
-- **Scope name:** `source.sweat`
-- **File extension:** `.swt`
-- **License:** [MIT](LICENSE) (Copyright (c) 2026 Tase Technologies)
+## Grammars
 
-## Files
-
-- `syntaxes/sweat.tmLanguage.json` — TextMate grammar for `.swt` source files (compatible with VS Code, Shiki, TextMate, Sublime Text, and GitHub Linguist).
-- `language-configuration.json` — Brackets, comments, and auto-closing pairs.
-- `samples/` — Representative, MIT-licensed `.swt` sample programs.
+| Language | Scope | Extension | Grammar File | Sample |
+|---|---|---|---|---|
+| **[Sweat](https://sweat.sh)** | `source.sweat` | `.swt` | [`syntaxes/sweat.tmLanguage.json`](syntaxes/sweat.tmLanguage.json) | [`samples/job_digest.swt`](samples/job_digest.swt) |
 
 ## GitHub Linguist Integration
 
 ```sh
-script/add-grammar https://github.com/taserob/sweat-grammar
+script/add-grammar https://github.com/taserob/grammar
 ```
+
+## License
+
+[MIT License](LICENSE) — Copyright (c) 2026 Tase Technologies.
