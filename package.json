@@ -1,0 +1,41 @@
+{
+  "name": "sweat-grammar",
+  "displayName": "Sweat Language Grammar",
+  "description": "Official TextMate syntax highlighting grammar for the Sweat programming language (.swt)",
+  "version": "1.0.0",
+  "publisher": "tase-technologies",
+  "license": "MIT",
+  "homepage": "https://sweat.sh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taserob/sweat-grammar.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "sweat",
+        "aliases": [
+          "Sweat",
+          "sweat"
+        ],
+        "extensions": [
+          ".swt"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sweat",
+        "scopeName": "source.sweat",
+        "path": "./syntaxes/sweat.tmLanguage.json"
+      }
+    ]
+  }
+}
