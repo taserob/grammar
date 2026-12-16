@@ -94,7 +94,7 @@
         },
         {
           "name": "string.quoted.double.sweat",
-          "begin": "\"",
+          "begin": "\"(?!\"\")",
           "end": "\"",
           "patterns": [
             {
@@ -107,7 +107,7 @@
             },
             {
               "name": "meta.interpolation.sweat",
-              "begin": "\\{(?=[A-Za-z_])",
+              "begin": "\\{(?!\\{)",
               "beginCaptures": {
                 "0": { "name": "punctuation.section.interpolation.begin.sweat" }
               },
@@ -120,11 +120,67 @@
               ]
             }
           ]
+        },
+        {
+          "name": "string.quoted.triple.sweat",
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.sweat",
+              "match": "\\\\([\\\\\"'nrt0]|u\\{[0-9A-Fa-f]+\\})"
+            },
+            {
+              "name": "constant.character.escape.brace.sweat",
+              "match": "\\{\\{|\\}\\}"
+            },
+            {
+              "name": "meta.interpolation.sweat",
+              "begin": "\\{(?!\\{)",
+              "beginCaptures": {
+                "0": { "name": "punctuation.section.interpolation.begin.sweat" }
+              },
+              "end": "\\}",
+              "endCaptures": {
+                "0": { "name": "punctuation.section.interpolation.end.sweat" }
+              },
+              "patterns": [
+                { "include": "#interpolation-expr" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.raw.sweat",
+          "begin": "r###\"",
+          "end": "\"###"
+        },
+        {
+          "name": "string.quoted.raw.sweat",
+          "begin": "r##\"",
+          "end": "\"##"
+        },
+        {
+          "name": "string.quoted.raw.sweat",
+          "begin": "r#\"",
+          "end": "\"#"
+        },
+        {
+          "name": "string.quoted.raw.sweat",
+          "begin": "r\"",
+          "end": "\""
         }
       ]
     },
     "interpolation-expr": {
       "patterns": [
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            { "include": "#interpolation-expr" }
+          ]
+        },
         { "include": "#strings" },
         { "include": "#chars" },
         { "include": "#numbers" },
@@ -143,11 +199,15 @@
       "patterns": [
         {
           "name": "constant.numeric.hex.sweat",
-          "match": "\\b0x[0-9A-Fa-f][0-9A-Fa-f_]*(i8|i16|i32|i64|u8|u16|u32|u64|usize|isize)?\\b"
+          "match": "\\b0[xX][0-9A-Fa-f][0-9A-Fa-f_]*(i8|i16|i32|i64|u8|u16|u32|u64|usize|isize)?\\b"
         },
         {
           "name": "constant.numeric.binary.sweat",
-          "match": "\\b0b[01][01_]*(i8|i16|i32|i64|u8|u16|u32|u64|usize|isize)?\\b"
+          "match": "\\b0[bB][01][01_]*(i8|i16|i32|i64|u8|u16|u32|u64|usize|isize)?\\b"
+        },
+        {
+          "name": "constant.numeric.octal.sweat",
+          "match": "\\b0[oO][0-7][0-7_]*(i8|i16|i32|i64|u8|u16|u32|u64|usize|isize)?\\b"
         },
         {
           "name": "constant.numeric.float.sweat",
@@ -162,14 +222,14 @@
     "declarations": {
       "patterns": [
         {
-          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(fn|macro)\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
             "1": { "name": "keyword.declaration.function.sweat" },
             "2": { "name": "entity.name.function.sweat" }
           }
         },
         {
-          "match": "\\b(struct|enum|error|trait|type)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(struct|enum|error|trait|type|effect)\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
             "1": { "name": "keyword.declaration.type.sweat" },
             "2": { "name": "entity.name.type.sweat" }
@@ -188,15 +248,19 @@
       "patterns": [
         {
           "name": "keyword.control.sweat",
-          "match": "\\b(if|else|match|for|in|while|loop|break|continue|return|fail|with|scope|select|default|spawn|pass)\\b"
+          "match": "\\b(if|else|match|for|in|while|loop|break|continue|return|fail|try|with|scope|select|default|spawn|pass|perform|handle|drops)\\b"
         },
         {
           "name": "keyword.declaration.sweat",
-          "match": "\\b(fn|struct|enum|error|trait|impl|type|const|let|var|module|use|as|extern|export|resource|test|where|requires|ensures|example|assert|effect)\\b"
+          "match": "\\b(fn|struct|enum|error|trait|impl|type|const|let|var|val|static|module|use|as|extern|export|resource|test|bench|where|requires|ensures|example|assert|effect|comptime|macro)\\b"
+        },
+        {
+          "name": "keyword.other.asm.sweat",
+          "match": "\\basm!"
         },
         {
           "name": "storage.modifier.sweat",
-          "match": "\\b(pub|pkg|ref|inout|dyn|mut)\\b"
+          "match": "\\b(pub|pkg|ref|inout|dyn)\\b"
         }
       ]
     },
@@ -224,7 +288,7 @@
         },
         {
           "name": "support.type.stdlib.sweat",
-          "match": "\\b(List|Option|Result|Box|Weak|Map|Set|Channel|Mutex|Task|Sender|Receiver|Drop|Iterator|From|Into|Eq|Hash|Ord|Add|Sub|Mul|Debug|Json)\\b"
+          "match": "\\b(List|Option|Result|Box|Weak|Map|Set|Deque|BinaryHeap|Channel|Mutex|Task|Sender|Receiver|Drop|Iterator|From|Into|Eq|Hash|Ord|Add|Sub|Mul|Debug|Json|Binary)\\b"
         },
         {
           "name": "entity.name.type.sweat",
@@ -235,7 +299,7 @@
     "functions": {
       "patterns": [
         {
-          "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=\\(|\\[)",
+          "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=\\(|\\[[A-Z])",
           "captures": {
             "1": { "name": "entity.name.function.call.sweat" }
           }

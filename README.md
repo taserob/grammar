@@ -1,19 +1,29 @@
-# Tase Language Grammars
+# Sweat grammar
 
-Official MIT-licensed TextMate syntax highlighting grammars maintained by **Tase Technologies** (compatible with GitHub Linguist, VS Code, Shiki, Sublime Text, and TextMate).
+This TextMate grammar highlights [Sweat](https://github.com/taserob/sweat-lang) source files in VS Code and other editors that support TextMate grammars. Sweat is an open-source native systems language. The public repository contains the compiler, standard library, [language specification](https://github.com/taserob/sweat-lang/blob/main/SPEC.md) and [formal grammar](https://github.com/taserob/sweat-lang/blob/main/docs/grammar.lark).
 
-## Grammars
+| Setting | Value |
+|---|---|
+| File extension | `.swt` |
+| Language ID | `sweat` |
+| TextMate scope | `source.sweat` |
+| Grammar | [sweat.tmLanguage.json](syntaxes/sweat.tmLanguage.json) |
+| Example | [job_digest.swt](samples/job_digest.swt) |
 
-| Language | Scope | Extension | Grammar File | Sample |
-|---|---|---|---|---|
-| **[Sweat](https://sweat.sh)** | `source.sweat` | `.swt` | [`syntaxes/sweat.tmLanguage.json`](syntaxes/sweat.tmLanguage.json) | [`samples/job_digest.swt`](samples/job_digest.swt) |
+## Try it in VS Code
 
-## GitHub Linguist Integration
+Clone this repository and open a new VS Code window with the grammar enabled.
 
 ```sh
-script/add-grammar https://github.com/taserob/grammar
+git clone https://github.com/taserob/grammar.git
+cd grammar
+code --extensionDevelopmentPath="$PWD" samples/job_digest.swt
 ```
 
-## License
+Use **Developer: Inspect Editor Tokens and Scopes** to inspect the highlighted text. For diagnostics, completion and navigation, see the [Sweat language extension](https://github.com/taserob/sweat-lang/tree/main/editors/vscode).
 
-[MIT License](LICENSE) — Copyright (c) 2026 Tase Technologies.
+## Releases and maintenance
+
+[Download Sweat](https://sweat.sh/downloads/) and check the sample with `sweat check samples/job_digest.swt`. The syntax rules and language configuration track the [public editor sources](https://github.com/taserob/sweat-lang/tree/main/editors/vscode). File issues about highlighting [here](https://github.com/taserob/grammar/issues).
+
+[MIT license](LICENSE) · Tase Technologies

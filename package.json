@@ -1,11 +1,11 @@
 {
   "name": "tase-grammar",
-  "displayName": "Tase Language Grammars (Sweat)",
-  "description": "Official TextMate syntax highlighting grammars for Tase Technologies languages, including Sweat (.swt)",
-  "version": "1.0.0",
+  "displayName": "Sweat Language Grammar",
+  "description": "TextMate syntax highlighting for Sweat (.swt), the open-source native systems language.",
+  "version": "1.1.0",
   "publisher": "tase-technologies",
   "license": "MIT",
-  "homepage": "https://sweat.sh",
+  "homepage": "https://github.com/taserob/sweat-lang",
   "repository": {
     "type": "git",
     "url": "https://github.com/taserob/grammar.git"
@@ -37,5 +37,8 @@
         "path": "./syntaxes/sweat.tmLanguage.json"
       }
     ]
+  },
+  "bugs": {
+    "url": "https://github.com/taserob/grammar/issues"
   }
 }
