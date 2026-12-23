@@ -2,7 +2,7 @@
   "name": "tase-grammar",
   "displayName": "Sweat Language Grammar",
   "description": "TextMate syntax highlighting for Sweat (.swt), the open-source native systems language.",
-  "version": "1.1.0",
+  "version": "1.1.7",
   "publisher": "tase-technologies",
   "license": "MIT",
   "homepage": "https://github.com/taserob/sweat-lang",
